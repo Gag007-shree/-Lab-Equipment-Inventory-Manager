@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <h1>Lab Equipment Inventory Manager</h1>
+
+        <div class="welcome">
+            Welcome, {{ username }}!
+        </div>
+
+        <h2>Admin Dashboard</h2>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3>Total Laboratories</h3>
+                <p>{{ total_labs }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Equipment</h3>
+                <p>{{ total_equipment }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Available Equipment</h3>
+                <p>{{ available }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Issued Equipment</h3>
+                <p>{{ issued }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Damaged / Other Conditions</h3>
+                <p>{{ damaged }}</p>
+            </div>
+
+        </div>
+
+
+<a href="{{ url_for('laboratories') }}" class="logout">
+    Manage Laboratories
+</a>
+<a href="{{ url_for('equipment') }}" class="logout">
+    Manage Equipment
+</a>
+<a href="{{ url_for('borrowers') }}" class="logout">
+    Manage Borrowers
+</a>
+<a href="{{ url_for('issues') }}" class="logout">
+    Issue & Return Management
+</a>
+<a href="{{ url_for('reports') }}" class="logout">
+    View Reports
+</a>
+<a href="{{ url_for('logout') }}" class="logout">
+    Logout
+</a>
+
+    </div>
+
+</body>
+</html>

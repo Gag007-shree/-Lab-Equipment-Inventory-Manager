@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Issue Equipment</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <h1>Issue Equipment</h1>
+
+    <form method="POST">
+
+        <label>Select Equipment</label>
+
+        <select name="equipment_id" required>
+
+            <option value="">Select Equipment</option>
+
+            {% for item in equipment_list %}
+
+            <option value="{{ item.equipment_id }}">
+                {{ item.equipment_id }} - {{ item.equipment_name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label>Select Borrower</label>
+
+        <select name="borrower_id" required>
+
+            <option value="">Select Borrower</option>
+
+            {% for borrower in borrower_list %}
+
+            <option value="{{ borrower.borrower_id }}">
+                {{ borrower.borrower_name }} - {{ borrower.college_id }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label>Issue Date</label>
+
+        <input type="date"
+               name="issue_date"
+               required>
+
+        <label>Expected Return Date</label>
+
+        <input type="date"
+               name="expected_return_date"
+               required>
+
+        <button type="submit">Issue Equipment</button>
+
+    </form>
+
+    <a href="{{ url_for('issues') }}" class="logout">
+        Back to Issue Records
+    </a>
+
+</div>
+
+</body>
+</html>

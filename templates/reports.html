@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventory Reports</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <h1>Inventory Reports</h1>
+
+    <a href="{{ url_for('dashboard') }}" class="logout">
+        Back to Dashboard
+    </a>
+
+    <h2>Equipment Condition Summary</h2>
+
+    <table>
+        <tr>
+            <th>Condition</th>
+            <th>Total Equipment</th>
+        </tr>
+
+        {% for item in condition_summary %}
+        <tr>
+            <td>{{ item.equipment_condition }}</td>
+            <td>{{ item.total }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+
+    <h2>Equipment Availability Summary</h2>
+
+    <table>
+        <tr>
+            <th>Availability</th>
+            <th>Total Equipment</th>
+        </tr>
+
+        {% for item in availability_summary %}
+        <tr>
+            <td>{{ item.availability_status }}</td>
+            <td>{{ item.total }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+
+    <h2>Currently Issued Equipment</h2>
+
+    <table>
+        <tr>
+            <th>Equipment ID</th>
+            <th>Equipment Name</th>
+            <th>Borrower</th>
+            <th>Issue Date</th>
+            <th>Expected Return</th>
+        </tr>
+
+        {% for item in active_issues %}
+        <tr>
+            <td>{{ item.equipment_id }}</td>
+            <td>{{ item.equipment_name }}</td>
+            <td>{{ item.borrower_name }}</td>
+            <td>{{ item.issue_date }}</td>
+            <td>{{ item.expected_return_date }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">No equipment is currently issued.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+
+    <h2>Overdue Equipment</h2>
+
+    <table>
+        <tr>
+            <th>Equipment ID</th>
+            <th>Equipment Name</th>
+            <th>Borrower</th>
+            <th>Expected Return</th>
+        </tr>
+
+        {% for item in overdue_issues %}
+        <tr>
+            <td>{{ item.equipment_id }}</td>
+            <td>{{ item.equipment_name }}</td>
+            <td>{{ item.borrower_name }}</td>
+            <td>{{ item.expected_return_date }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4">No overdue equipment.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+
+    <h2>Complete Issue and Return History</h2>
+
+    <table>
+        <tr>
+            <th>Issue ID</th>
+            <th>Equipment ID</th>
+            <th>Equipment Name</th>
+            <th>Borrower</th>
+            <th>Issue Date</th>
+            <th>Expected Return</th>
+            <th>Actual Return</th>
+            <th>Status</th>
+        </tr>
+
+        {% for item in issue_history %}
+        <tr>
+            <td>{{ item.issue_id }}</td>
+            <td>{{ item.equipment_id }}</td>
+            <td>{{ item.equipment_name }}</td>
+            <td>{{ item.borrower_name }}</td>
+            <td>{{ item.issue_date }}</td>
+            <td>{{ item.expected_return_date }}</td>
+            <td>{{ item.actual_return_date or '-' }}</td>
+            <td>{{ item.issue_status }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="8">No issue records available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>

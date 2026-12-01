@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Issue and Return Management</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <h1>Issue and Return Management</h1>
+
+    <a href="{{ url_for('dashboard') }}" class="logout">
+        Back to Dashboard
+    </a>
+
+    <a href="{{ url_for('issue_equipment') }}" class="logout">
+        Issue Equipment
+    </a>
+
+    <h2>Issue Records</h2>
+
+    <table>
+
+        <tr>
+            <th>Issue ID</th>
+            <th>Equipment ID</th>
+            <th>Equipment Name</th>
+            <th>Borrower</th>
+            <th>College / Employee ID</th>
+            <th>Issue Date</th>
+            <th>Expected Return</th>
+            <th>Actual Return</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for issue in issue_list %}
+
+        <tr>
+            <td>{{ issue.issue_id }}</td>
+            <td>{{ issue.equipment_id }}</td>
+            <td>{{ issue.equipment_name }}</td>
+            <td>{{ issue.borrower_name }}</td>
+            <td>{{ issue.college_id }}</td>
+            <td>{{ issue.issue_date }}</td>
+            <td>{{ issue.expected_return_date }}</td>
+            <td>{{ issue.actual_return_date or '-' }}</td>
+            <td>{{ issue.issue_status }}</td>
+
+            <td>
+                {% if issue.issue_status == 'Issued' %}
+
+                <form method="POST"
+                      action="{{ url_for('return_equipment',
+                      issue_id=issue.issue_id) }}"
+                      onsubmit="return confirm('Confirm equipment return?');">
+
+                    <button type="submit">Return</button>
+
+                </form>
+
+                {% else %}
+
+                Returned
+
+                {% endif %}
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

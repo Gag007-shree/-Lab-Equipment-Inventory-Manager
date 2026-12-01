@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Laboratory</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <h1>Add Laboratory</h1>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+
+        <label>Laboratory Name</label>
+        <input type="text" name="lab_name"
+               placeholder="Enter laboratory name" required>
+
+        <label>Location</label>
+        <input type="text" name="location"
+               placeholder="Enter location" required>
+
+        <label>Description</label>
+        <textarea name="description"
+                  placeholder="Enter description"></textarea>
+
+        <button type="submit">Save Laboratory</button>
+
+    </form>
+
+    <a href="{{ url_for('laboratories') }}">Back to Laboratories</a>
+
+</div>
+
+</body>
+</html>

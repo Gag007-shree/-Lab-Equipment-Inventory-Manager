@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Equipment</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <h1>Add Equipment</h1>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+
+        <label>Equipment ID</label>
+        <input type="text" name="equipment_id" required>
+
+        <label>Equipment Name</label>
+        <input type="text" name="equipment_name" required>
+
+        <label>Category</label>
+        <input type="text" name="category">
+
+        <label>Model Number</label>
+        <input type="text" name="model_number">
+
+        <label>Serial Number</label>
+        <input type="text" name="serial_number">
+
+        <label>Laboratory</label>
+        <select name="lab_id" required>
+            {% for lab in labs %}
+                <option value="{{ lab.lab_id }}">
+                    {{ lab.lab_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Purchase Date</label>
+        <input type="date" name="purchase_date">
+
+        <label>Purchase Price</label>
+        <input type="number" step="0.01" name="purchase_price">
+
+        <label>Equipment Condition</label>
+        <select name="equipment_condition">
+            <option>Good</option>
+            <option>Damaged</option>
+            <option>Under Maintenance</option>
+            <option>Not Working</option>
+        </select>
+
+        <label>Availability Status</label>
+        <select name="availability_status">
+            <option>Available</option>
+            <option>Issued</option>
+            <option>Reserved</option>
+            <option>Unavailable</option>
+        </select>
+
+        <label>Description / Remarks</label>
+        <textarea name="description"></textarea>
+
+        <button type="submit">Save Equipment</button>
+
+    </form>
+
+    <a href="{{ url_for('equipment') }}">Back to Equipment</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Borrower</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <h1>Edit Borrower Details</h1>
+
+    <form method="POST">
+
+        <label>College / Employee ID</label>
+        <input type="text" name="college_id"
+               value="{{ borrower.college_id }}" required>
+
+        <label>Borrower Name</label>
+        <input type="text" name="borrower_name"
+               value="{{ borrower.borrower_name }}" required>
+
+        <label>Borrower Type</label>
+
+        <select name="borrower_type" required>
+
+            <option value="Student"
+                {% if borrower.borrower_type == 'Student' %}
+                selected
+                {% endif %}>
+                Student
+            </option>
+
+            <option value="Faculty"
+                {% if borrower.borrower_type == 'Faculty' %}
+                selected
+                {% endif %}>
+                Faculty
+            </option>
+
+        </select>
+
+        <label>Department</label>
+        <input type="text" name="department"
+               value="{{ borrower.department or '' }}">
+
+        <label>Contact Number</label>
+        <input type="text" name="contact_number"
+               value="{{ borrower.contact_number or '' }}"
+               maxlength="15">
+
+        <button type="submit">Update Borrower</button>
+
+    </form>
+
+    <a href="{{ url_for('borrowers') }}" class="logout">
+        Back to Borrowers
+    </a>
+
+</div>
+
+</body>
+</html>
